@@ -773,6 +773,7 @@ function tratarEnvio(r, avisar) {
   return false;
 }
 async function sincronizar(manual) {
+  if (abrindo) return;
   if (!fila.itens.length) { if (abertoOffline) await recarregarSilencioso(); return; }
   const r = await enviarFila();
   tratarEnvio(r, false);
@@ -808,24 +809,33 @@ async function mostrarConflito() {
 }
 function atualizarPendentes() { if (S) topbar(); }
 
+// Abre na hora com os dados guardados neste computador e confere a planilha em segundo plano.
+// Só a primeira abertura num computador novo espera a planilha responder.
+let abrindo = false; // true enquanto a primeira resposta da planilha não chegou
 async function iniciarBanco() {
   const salva = lerLocal(CHAVE_FILA);
   if (salva && Array.isArray(salva.itens) && salva.itens.length && Number.isSafeInteger(salva.revisao)) fila = salva;
-  statusBanco('Carregando caixa…', '', null, true);
+  const cache = lerLocal(CHAVE_CACHE);
+  const cacheOk = cache && cache.dados && Number.isSafeInteger(cache.revisao);
+  const local = fila.itens.length ? { revisao: fila.revisao, dados: fila.itens[fila.itens.length - 1].dados } : cacheOk ? cache : null;
+  if (local && !S) {
+    S = JSON.parse(JSON.stringify(local.dados));
+    revisao = fila.revisao = local.revisao;
+    estadoGravado = JSON.stringify(cacheOk && cache.revisao === local.revisao ? cache.dados : local.dados);
+    abrindo = true;
+    render(); statusBanco('');
+  } else if (!S) statusBanco('Carregando caixa…', '', null, true);
+
   let resposta;
   try {
     resposta = await chamarBanco('carregarBanco', [], 30000);
   } catch (erro) {
-    const cache = lerLocal(CHAVE_CACHE);
-    const local = fila.itens.length ? { revisao: fila.revisao, dados: fila.itens[fila.itens.length - 1].dados } : cache;
-    if (erro.rede && local && local.dados) {
-      // sem internet: abre com os dados guardados neste computador
-      S = JSON.parse(JSON.stringify(local.dados));
-      revisao = fila.revisao = local.revisao;
-      estadoGravado = JSON.stringify(cache && cache.revisao === local.revisao ? cache.dados : local.dados);
+    abrindo = false;
+    if (S) {
+      // sem resposta da planilha: segue com os dados deste computador e tenta de novo sozinho
       abertoOffline = true; ultimoErroEnvio = erro.message;
-      render(); statusBanco('');
-      toast('Sem conexão: usando os dados guardados neste computador');
+      atualizarPendentes();
+      toast(erro.rede ? 'Sem conexão: usando os dados guardados neste computador' : erro.message);
       return;
     }
     const mensagem = erro.rede
@@ -834,20 +844,26 @@ async function iniciarBanco() {
     statusBanco('Não foi possível carregar o caixa', mensagem, { rotulo: 'Tentar novamente', executar: iniciarBanco });
     return;
   }
-  abertoOffline = false;
+  abrindo = false; abertoOffline = false; ultimoErroEnvio = '';
   if (fila.itens.length) {
-    // alterações de uma sessão anterior que não chegaram à planilha: envia agora
-    S = JSON.parse(JSON.stringify(fila.itens[fila.itens.length - 1].dados));
-    revisao = fila.revisao;
-    estadoGravado = JSON.stringify(resposta.revisao === fila.revisao ? resposta.dados : (lerLocal(CHAVE_CACHE) || resposta).dados);
-    render(); statusBanco('');
+    // alterações que ainda não chegaram à planilha (de antes ou feitas durante a abertura): envia agora
+    if (resposta.revisao === fila.revisao) estadoGravado = JSON.stringify(resposta.dados);
+    statusBanco('');
     const r = await enviarFila();
-    if (tratarEnvio(r, false) && r === 'ok') toast('Vendas guardadas no computador foram enviadas');
+    if (tratarEnvio(r, false) && r === 'ok' && salva && salva.itens && salva.itens.length) toast('Vendas guardadas no computador foram enviadas');
     return;
   }
-  S = resposta.dados;
-  confirmarEstado(resposta.revisao, resposta.dados);
-  render();
+  if (!S || resposta.revisao !== revisao) {
+    // primeira abertura neste computador, ou a planilha mudou em outro lugar: usa a versão da planilha
+    const tinhaLocal = !!S;
+    if (tinhaLocal) { fecharModal(); const ok = $('#ok-venda'); if (ok) ok.remove(); }
+    S = resposta.dados;
+    confirmarEstado(resposta.revisao, resposta.dados);
+    render();
+    if (tinhaLocal) toast('Caixa atualizado com os dados da planilha');
+  } else {
+    confirmarEstado(resposta.revisao, resposta.dados);
+  }
   statusBanco('');
 }
 
@@ -855,6 +871,7 @@ async function iniciarBanco() {
 async function salvar(info = {}) {
   const jaPendente = fila.itens.length > 0;
   enfileirar(info);
+  if (abrindo) { atualizarPendentes(); return true; } // envia assim que a planilha responder
   if (jaPendente || abertoOffline) {
     // já está sem conexão: não trava o caixa, só tenta enviar em segundo plano
     sincronizar(false);
