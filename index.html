@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caixa Salgados</title>
+<script>
+// Tema guardado neste computador (aplicado antes de desenhar a tela para não piscar)
+try {
+  var temaSalvo = localStorage.getItem('caixa-tema');
+  document.documentElement.dataset.theme = temaSalvo === 'dark' || temaSalvo === 'light' ? temaSalvo
+    : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+} catch (e) { document.documentElement.dataset.theme = 'light'; }
+</script>
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -285,6 +293,24 @@ input, select, textarea { font: inherit; color: inherit; }
 .feed .val { font-weight: 800; }
 .feed .cx { border: 0; background: none; color: var(--muted); font-size: 18px; width: 28px; height: 28px; border-radius: 8px; }
 .feed .cx:hover { background: var(--danger-soft); color: var(--danger); }
+.feed li { grid-template-columns: 34px 48px minmax(0, 1fr) auto auto 64px; }
+.feed .acts { display: flex; justify-content: flex-end; gap: 2px; }
+.feed .nt { border: 0; background: none; color: var(--muted); width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; }
+.feed .nt:hover { background: var(--brand-soft); color: var(--brand-2); }
+.dtag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--money-soft); color: var(--money); white-space: nowrap; }
+/* Painel simplificado */
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; align-items: stretch; }
+/* O bloco Clientes acompanha a altura da Gaveta (height 0 + min-height 100%) e a lista rola por dentro */
+.pgrid > .pclis { display: flex; flex-direction: column; height: 0; min-height: 100%; }
+.pclis > .pb { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.pcli { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pcli button { width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; padding: 7px 8px; border: 0; background: none; border-radius: 10px; color: var(--ink); }
+.pcli button:hover { background: var(--panel-2); }
+.pcli .ini { width: 34px; height: 34px; font-size: 12px; }
+.pcli .nm { font-weight: 700; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcli .nm small, .pcli > li small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+.linkbtn.rel:hover { color: var(--brand-2); background: var(--brand-soft); }
+@media (max-width: 760px) { .pgrid { grid-template-columns: minmax(0, 1fr); } .pgrid > .pclis { height: auto; min-height: 0; } .pclis > .pb { max-height: 320px; } }
 
 /* ============ Fechamento ============ */
 .wizard { margin: 0 auto; }
@@ -400,6 +426,54 @@ input, select, textarea { font: inherit; color: inherit; }
 .success .troco b { font-size: 40px; letter-spacing: -.03em; }
 .success .timer { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 18px; }
 .success .timer i { display: block; height: 100%; background: var(--brand); animation: shrink 3.2s linear forwards; }
+/* Gravando / carregando: só um círculo girando (a tela continua bloqueada) */
+#banco-status .ring { display: none; }
+#banco-status.carregando { background: color-mix(in srgb, var(--bg) 40%, transparent); backdrop-filter: blur(2px); animation: none; }
+#banco-status.carregando.espera { opacity: 0; }
+#banco-status.carregando.inicial { background: var(--bg); }
+#banco-status.carregando .mbox { background: none; border: 0; box-shadow: none; display: grid; justify-items: center; gap: 12px; width: auto; overflow: visible; }
+#banco-status.carregando .ring { display: block; width: 56px; height: 56px; border-radius: 50%; border: 5px solid color-mix(in srgb, var(--brand) 18%, transparent); border-top-color: var(--brand); animation: girar .8s linear infinite; }
+#banco-status.carregando h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+#banco-status.carregando:not(.inicial) h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#banco-status.carregando .mbody, #banco-status.carregando .mactions { display: none; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #banco-status.carregando .ring { animation-duration: 2.4s; } }
+/* Carrinho: subtotal e desconto */
+.subrow { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); font-weight: 600; }
+.subrow.desc { color: var(--money); margin-bottom: 4px; }
+.subrow.desc .linkbtn { color: var(--money); padding: 2px 0; text-align: left; }
+.linkbtn.edit { padding: 4px 0; margin-top: 4px; color: var(--brand-2); }
+.linkbtn.edit:hover { background: none; color: var(--brand); text-decoration: underline; }
+/* Janela "Quem está comprando?" */
+.qtot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px; margin-bottom: 14px; border-radius: 12px; background: var(--panel-2); color: var(--muted); font-weight: 600; font-size: 14px; }
+.qtot b { font-size: 22px; color: var(--ink); }
+/* Tela de venda registrada */
+.success .sacts { display: flex; gap: 8px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+.success.parado .timer { visibility: hidden; }
+/* Venda registrada com a notinha ao lado */
+.success.comnota { display: grid; grid-template-columns: minmax(260px, 1fr) auto; gap: 28px; align-items: center; text-align: center; max-width: min(760px, calc(100vw - 32px)); padding: 28px; }
+.success.comnota .sacts { flex-direction: column; align-items: stretch; }
+.success.comnota .sacts .btn { justify-content: center; }
+.success .sdica { font-size: 12px; margin: 14px 0 0; }
+.success .snota { max-height: min(72vh, 640px); overflow-y: auto; background: var(--panel-2); border-radius: 14px; padding: 12px; }
+.success .snota .nota-img { width: 250px; }
+@media (max-width: 640px) { .success.comnota { grid-template-columns: minmax(0, 1fr); min-width: 0; max-height: calc(100vh - 32px); overflow-y: auto; } .success .snota { max-height: none; } }
+.btn.wa { background: #128c7e; border-color: #128c7e; color: #fff; }
+.btn.wa:hover { filter: brightness(1.08); border-color: #128c7e; }
+/* Notinha */
+#print-area { display: none; }
+.nota { background: var(--panel-2); border: 1px dashed var(--line); border-radius: 6px; padding: 16px 16px 18px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.nota .c { text-align: center; }
+.nota .big { font-size: 15px; font-weight: 700; }
+.nota hr { border: 0; border-top: 1px dashed var(--muted); margin: 8px 0; }
+.nota .r { display: flex; justify-content: space-between; gap: 12px; }
+.nota .r span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.nota .aviso { font-weight: 700; font-size: 12px; letter-spacing: .05em; }
+.nota-prev { max-height: 56vh; overflow-y: auto; background: var(--panel-2); border-radius: 10px; padding: 14px; }
+.nota-img { display: block; width: 300px; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; box-shadow: 0 6px 20px -10px rgba(0,0,0,.45); }
+.pill.sync { cursor: pointer; }
+.pill.sync:hover { filter: brightness(.97); box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn) 30%, transparent); }
+.pill.sync.girando svg { animation: girar 1s linear infinite; }
 @keyframes shrink { from { width: 100%; } to { width: 0; } }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--panel); padding: 12px 18px; border-radius: 14px; font-weight: 700; opacity: 0; transition: all .25s; z-index: 60; box-shadow: var(--shadow-lg); pointer-events: none; }
 .toast.show { opacity: 1; transform: translateX(-50%); }
@@ -434,7 +508,7 @@ input, select, textarea { font: inherit; color: inherit; }
   .goal { min-width: 0; width: 100%; }
   .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
   .kpi .v { font-size: 22px; }
-  .feed li { grid-template-columns: 44px 1fr auto 28px; }
+  .feed li { grid-template-columns: 44px minmax(0, 1fr) auto 60px; }
   .feed li .n, .feed li .tag { display: none; }
   .days li { grid-template-columns: 1fr auto; }
   .days li .bar, .days li .tot { display: none; }
@@ -454,6 +528,9 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 @media print {
   body { background: #fff; color: #000; }
+  body.imprimindo > :not(#print-area) { display: none !important; }
+  body.imprimindo #print-area { display: block; }
+  #print-area .nota { width: 72mm; margin: 0 auto; box-shadow: none; mask: none; -webkit-mask: none; background: #fff; color: #000; }
   .rail, .topbar, .steps, .actions, .toast, .modal, .no-print { display: none !important; }
   .view { padding: 0; }
   .receipt { box-shadow: none; border: 0; max-width: none; }
@@ -464,7 +541,7 @@ input, select, textarea { font: inherit; color: inherit; }
 <div class="app">
   <nav class="rail" id="rail">
     <img class="logo" src="data:image/jpeg;base64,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" width="66" height="44" alt="R.M. Salgados e Doces">
-    <button data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg>Painel</button>
+    <button data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg>Vendas</button>
     <button data-v="produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.5"/></svg>Produtos</button>
     <button data-v="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 18v-3M12 18v-6M16 18v-4"/></svg>Relatórios</button>
     <button data-v="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Clientes</button>
@@ -478,10 +555,12 @@ input, select, textarea { font: inherit; color: inherit; }
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="modal" id="banco-status" style="z-index:70">
+<div id="print-area"></div>
+<div class="modal carregando inicial" id="banco-status" style="z-index:70">
   <div class="mbox" role="dialog" aria-modal="true" aria-label="Conexão com o Google Sheets">
+    <div class="ring" aria-hidden="true"></div>
     <h3 id="banco-titulo" role="status" aria-live="polite">Carregando caixa…</h3>
-    <div class="mbody" id="banco-mensagem"></div>
+    <div class="mbody" id="banco-mensagem" style="white-space:pre-line"></div>
     <div class="mactions" id="banco-acoes"></div>
   </div>
 </div>
@@ -559,40 +638,51 @@ function adivinharCat(nome) {
 let S, revisao, estadoGravado;
 let bancoBloqueado = true;
 
-function statusBanco(titulo, mensagem = '', acao) {
+// carregando = true mostra só o círculo girando; sem isso, mostra a caixa com texto e botões.
+function statusBanco(titulo, mensagem = '', acao, carregando = false) {
   bancoBloqueado = Boolean(titulo);
   const painel = $('#banco-status');
   painel.style.display = bancoBloqueado ? '' : 'none';
+  painel.classList.toggle('carregando', carregando);
+  if (!carregando || S) painel.classList.remove('inicial');
+  // o círculo só aparece se a gravação passar de 0,3 s (a tela já fica bloqueada desde o início)
+  clearTimeout(statusBanco.t);
+  painel.classList.toggle('espera', carregando && !painel.classList.contains('inicial'));
+  if (painel.classList.contains('espera')) statusBanco.t = setTimeout(() => painel.classList.remove('espera'), 300);
   $('.app').inert = bancoBloqueado;
   if ($('#modal')) $('#modal').inert = bancoBloqueado;
   $('#banco-titulo').textContent = titulo || '';
   $('#banco-mensagem').textContent = mensagem;
   const acoes = $('#banco-acoes');
   acoes.replaceChildren();
-  if (acao) {
+  const lista = !acao ? [] : Array.isArray(acao) ? acao : [acao];
+  lista.forEach((a, i) => {
     const botao = document.createElement('button');
-    botao.className = 'btn pri';
-    botao.textContent = acao.rotulo;
-    botao.onclick = acao.executar;
+    botao.className = 'btn ' + (i === lista.length - 1 ? 'pri' : '');
+    botao.textContent = a.rotulo;
+    botao.onclick = a.executar;
     acoes.appendChild(botao);
-    botao.focus();
-  }
+    if (i === lista.length - 1) botao.focus();
+  });
 }
 
 const urlPlanilha = 'https://script.google.com/macros/s/AKfycbz48C8LBB5QFTavds1bdUqllXjzOqjrQS-5gNGGK8KKjmDEASgvsH74K3gKsfQ4B5DNnw/exec';
 
-async function chamarBanco(metodo, ...args) {
-  statusBanco(metodo === 'carregarBanco' ? 'Carregando caixa…' : 'Salvando no Google Planilhas…');
-  const resposta = await fetch(urlPlanilha, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-    credentials: 'omit',
-    body: JSON.stringify({ metodo, args }),
-    signal: AbortSignal.timeout(45000),
-  }).catch(erro => {
-    if (erro.name !== 'TypeError') throw erro;
-    throw new Error('Não foi possível acessar a API do Google. Confira a internet e se a implantação do Apps Script permite acesso a “Qualquer pessoa”.');
-  });
+async function chamarBanco(metodo, args = [], tempo = 45000) {
+  let resposta;
+  try {
+    resposta = await fetch(urlPlanilha, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      credentials: 'omit',
+      body: JSON.stringify({ metodo, args }),
+      signal: AbortSignal.timeout(tempo),
+    });
+  } catch (erro) {
+    const e = new Error(erro?.name === 'TimeoutError' ? 'A planilha demorou demais para responder.' : 'Sem conexão com a internet ou com o Google.');
+    e.rede = true;
+    throw e;
+  }
   const dados = await resposta.json().catch(() => null);
   if (!resposta.ok || dados?.ok !== true) {
     throw new Error(dados?.mensagem || 'Confira se a versão atual da API está publicada no Apps Script.');
@@ -600,54 +690,186 @@ async function chamarBanco(metodo, ...args) {
   return dados.resultado;
 }
 
-async function iniciarBanco() {
-  try {
-    const resposta = await chamarBanco('carregarBanco');
-    S = resposta.dados;
-    revisao = resposta.revisao;
-    estadoGravado = JSON.stringify(S);
-    document.documentElement.dataset.theme = S.config.tema;
-    render();
-    statusBanco('');
-  } catch (erro) {
-    const mensagem = erro?.name === 'TimeoutError'
-      ? 'A conexão expirou. Tente novamente.'
-      : erro?.message || 'Verifique a conexão e a implantação.';
-    statusBanco('Não foi possível carregar o caixa', mensagem,
-      { rotulo: 'Tentar novamente', executar: iniciarBanco });
+/* ---------------------------------------------------------------------
+   Fila de gravação: cada alteração entra na fila (guardada no navegador)
+   e é enviada à planilha. Sem internet, a venda continua e é enviada
+   quando a conexão voltar.
+   --------------------------------------------------------------------- */
+const CHAVE_FILA = 'caixa-fila', CHAVE_CACHE = 'caixa-cache';
+let fila = { revisao: null, itens: [] }; // revisao = última confirmada pela planilha
+let enviando = null, ultimoErroEnvio = '', abertoOffline = false, semEspacoLocal = false;
+
+function lerLocal(chave) { try { return JSON.parse(localStorage.getItem(chave)); } catch (e) { return null; } }
+function gravarLocal(chave, valor) { try { localStorage.setItem(chave, JSON.stringify(valor)); return true; } catch (e) { return false; } }
+function apagarLocal(chave) { try { localStorage.removeItem(chave); } catch (e) { /* sem armazenamento */ } }
+function persistirFila() {
+  if (!fila.itens.length) { apagarLocal(CHAVE_FILA); semEspacoLocal = false; return true; }
+  semEspacoLocal = !gravarLocal(CHAVE_FILA, fila);
+  return !semEspacoLocal;
+}
+function confirmarEstado(rev, dados) {
+  revisao = fila.revisao = rev;
+  estadoGravado = JSON.stringify(dados);
+  gravarLocal(CHAVE_CACHE, { revisao: rev, dados });
+}
+function pendentes() {
+  return fila.itens.reduce((t, i) => ({ vendas: t.vendas + i.vendas, ops: t.ops + i.ops }), { vendas: 0, ops: 0 });
+}
+function textoPendentes(n = pendentes()) {
+  if (n.vendas) return `${n.vendas} venda${n.vendas > 1 ? 's' : ''} aguardando envio`;
+  return `${n.ops} alteraç${n.ops > 1 ? 'ões' : 'ão'} aguardando envio`;
+}
+function enfileirar(info) {
+  const dados = JSON.parse(JSON.stringify(S));
+  const ult = fila.itens[fila.itens.length - 1];
+  // junta com a última alteração ainda não enviada (a planilha recebe sempre o estado completo)
+  if (ult && !ult.tentado) { ult.dados = dados; ult.ops++; if (info.venda) ult.vendas++; }
+  else fila.itens.push({ operacao: uid(), dados, tentado: false, ops: 1, vendas: info.venda ? 1 : 0 });
+  if (!persistirFila()) toast('Sem espaço no navegador para guardar a fila. Não feche esta janela até enviar.');
+}
+// Envia a fila em ordem. Resultado: 'ok', 'erro' (fica na fila), 'conflito' ou { invalido }
+function enviarFila() {
+  if (!enviando) enviando = (async () => {
+    try {
+      while (fila.itens.length) {
+        const item = fila.itens[0];
+        if (!item.tentado) { item.tentado = true; persistirFila(); }
+        let r;
+        try {
+          r = await chamarBanco('salvarBanco', [fila.revisao, item.operacao, item.dados], 20000);
+        } catch (erro) {
+          ultimoErroEnvio = erro.message || 'Falha ao enviar.';
+          return 'erro';
+        }
+        if (r.status === 'conflito') return 'conflito';
+        if (r.status !== 'ok') return { invalido: r.mensagem };
+        fila.itens.shift();
+        persistirFila();
+        confirmarEstado(r.revisao, item.dados);
+        ultimoErroEnvio = '';
+        abertoOffline = false;
+      }
+      return 'ok';
+    } finally {
+      enviando = null;
+      atualizarPendentes();
+    }
+  })();
+  atualizarPendentes();
+  return enviando;
+}
+function tratarEnvio(r, avisar) {
+  if (r === 'ok') return true;
+  if (r === 'erro') {
+    if (avisar) toast('Sem conexão: ' + textoPendentes() + ' neste computador');
+    return true;
   }
+  if (r === 'conflito') { mostrarConflito(); return false; }
+  // a planilha recusou os dados: volta ao último estado confirmado
+  S = JSON.parse(estadoGravado);
+  fila.itens = []; persistirFila();
+  fecharModal(); render(); statusBanco('');
+  toast(r.invalido || 'A alteração não foi gravada');
+  return false;
+}
+async function sincronizar(manual) {
+  if (!fila.itens.length) { if (abertoOffline) await recarregarSilencioso(); return; }
+  const r = await enviarFila();
+  tratarEnvio(r, false);
+  if (manual && r === 'ok') toast('Tudo enviado para a planilha');
+  if (manual && r === 'erro') toast('Ainda sem conexão. O envio será tentado de novo sozinho.');
+}
+async function recarregarSilencioso() {
+  if (bancoBloqueado || $('#modal') || $('#ok-venda')) return;
+  try {
+    const r = await chamarBanco('carregarBanco', [], 20000);
+    if (fila.itens.length || bancoBloqueado || $('#modal')) return;
+    S = r.dados; confirmarEstado(r.revisao, r.dados);
+    abertoOffline = false; render();
+  } catch (e) { /* continua sem conexão */ }
+}
+async function mostrarConflito() {
+  statusBanco('Conferindo a planilha…', '', null, true);
+  const minhas = fila.itens.length ? fila.itens[fila.itens.length - 1].dados : S;
+  let naPlanilha = null;
+  try { naPlanilha = (await chamarBanco('carregarBanco', [], 20000)).dados; } catch (e) { naPlanilha = estadoGravado ? JSON.parse(estadoGravado) : null; }
+  const vendasDe = st => st ? [...(st.caixa ? st.caixa.vendas : []), ...st.historico.flatMap(f => f.vendas)] : [];
+  const ids = new Set(vendasDe(naPlanilha).map(v => v.id));
+  const faltam = vendasDe(minhas).filter(v => !ids.has(v.id) && !v.cancelada);
+  const lista = faltam.slice(0, 12).map(v => `• #${v.num} ${dataHora(v.ts)} · ${brl(v.total)} · ${PAGS[v.pagamento]} · ${v.itens.map(i => i.qtd + '× ' + i.nome).join(', ')}`).join('\n');
+  statusBanco('O caixa foi alterado em outro computador',
+    faltam.length
+      ? `Estas vendas deste computador não chegaram à planilha:\n${lista}${faltam.length > 12 ? `\n… e mais ${faltam.length - 12}` : ''}\n\nBaixe a cópia, recarregue e lance de novo o que faltar.`
+      : 'Recarregue e confira se sua última operação aparece antes de lançá-la novamente.',
+    [
+      ...(faltam.length ? [{ rotulo: 'Baixar cópia', executar: () => baixar(`caixa-nao-enviado_${nomeData(Date.now())}.json`, JSON.stringify({ vendas: faltam, estado: minhas }, null, 1), 'application/json') }] : []),
+      { rotulo: 'Recarregar caixa', executar: () => { fila.itens = []; persistirFila(); apagarLocal(CHAVE_CACHE); location.reload(); } },
+    ]);
+}
+function atualizarPendentes() { if (S) topbar(); }
+
+async function iniciarBanco() {
+  const salva = lerLocal(CHAVE_FILA);
+  if (salva && Array.isArray(salva.itens) && salva.itens.length && Number.isSafeInteger(salva.revisao)) fila = salva;
+  statusBanco('Carregando caixa…', '', null, true);
+  let resposta;
+  try {
+    resposta = await chamarBanco('carregarBanco', [], 30000);
+  } catch (erro) {
+    const cache = lerLocal(CHAVE_CACHE);
+    const local = fila.itens.length ? { revisao: fila.revisao, dados: fila.itens[fila.itens.length - 1].dados } : cache;
+    if (erro.rede && local && local.dados) {
+      // sem internet: abre com os dados guardados neste computador
+      S = JSON.parse(JSON.stringify(local.dados));
+      revisao = fila.revisao = local.revisao;
+      estadoGravado = JSON.stringify(cache && cache.revisao === local.revisao ? cache.dados : local.dados);
+      abertoOffline = true; ultimoErroEnvio = erro.message;
+      render(); statusBanco('');
+      toast('Sem conexão: usando os dados guardados neste computador');
+      return;
+    }
+    const mensagem = erro.rede
+      ? erro.message + ' Confira a internet e se a implantação do Apps Script permite acesso a “Qualquer pessoa”.'
+      : erro.message || 'Verifique a conexão e a implantação.';
+    statusBanco('Não foi possível carregar o caixa', mensagem, { rotulo: 'Tentar novamente', executar: iniciarBanco });
+    return;
+  }
+  abertoOffline = false;
+  if (fila.itens.length) {
+    // alterações de uma sessão anterior que não chegaram à planilha: envia agora
+    S = JSON.parse(JSON.stringify(fila.itens[fila.itens.length - 1].dados));
+    revisao = fila.revisao;
+    estadoGravado = JSON.stringify(resposta.revisao === fila.revisao ? resposta.dados : (lerLocal(CHAVE_CACHE) || resposta).dados);
+    render(); statusBanco('');
+    const r = await enviarFila();
+    if (tratarEnvio(r, false) && r === 'ok') toast('Vendas guardadas no computador foram enviadas');
+    return;
+  }
+  S = resposta.dados;
+  confirmarEstado(resposta.revisao, resposta.dados);
+  render();
+  statusBanco('');
 }
 
-async function salvar() {
-  const operacao = uid();
-  const dados = JSON.stringify(S);
-  let resposta;
-  while (!resposta) {
-    try {
-      resposta = await chamarBanco('salvarBanco', revisao, operacao, JSON.parse(dados));
-    } catch (erro) {
-      await new Promise(resolve => statusBanco('Gravação pendente', erro?.message || 'Tente novamente para confirmar esta operação.',
-        { rotulo: 'Tentar novamente', executar: resolve }));
-    }
+// Grava o estado atual. Retorna false se a operação foi recusada.
+async function salvar(info = {}) {
+  const jaPendente = fila.itens.length > 0;
+  enfileirar(info);
+  if (jaPendente || abertoOffline) {
+    // já está sem conexão: não trava o caixa, só tenta enviar em segundo plano
+    sincronizar(false);
+    atualizarPendentes();
+    return true;
   }
-  if (resposta.status === 'conflito') {
-    statusBanco('O caixa foi atualizado em outra sessão', 'Recarregue e confira se sua operação aparece antes de lançá-la novamente.',
-      { rotulo: 'Recarregar caixa', executar: () => location.reload() });
-    return false;
-  }
-  if (resposta.status !== 'ok') {
-    S = JSON.parse(estadoGravado);
-    fecharModal();
-    render();
-    statusBanco('');
-    toast(resposta.mensagem || 'A alteração não foi gravada');
-    return false;
-  }
-  revisao = resposta.revisao;
-  estadoGravado = dados;
-  statusBanco('');
-  return true;
+  statusBanco('Salvando…', '', null, true);
+  const r = await enviarFila();
+  if (r === 'ok' || r === 'erro') statusBanco('');
+  return tratarEnvio(r, true);
 }
+
+window.addEventListener('online', () => { if (S) sincronizar(false); });
+setInterval(() => { if (S && !enviando && !bancoBloqueado && (fila.itens.length || abertoOffline)) sincronizar(false); }, 20000);
+window.addEventListener('beforeunload', e => { if (semEspacoLocal && fila.itens.length) { e.preventDefault(); e.returnValue = ''; } });
 
 /* =====================================================================
    Estado da tela (não é salvo)
@@ -666,22 +888,22 @@ function resumo(c) {
   const validas = c.vendas.filter(v => !v.cancelada);
   const porPag = { dinheiro: 0, pix: 0, debito: 0, credito: 0 };
   const prod = Object.create(null), horas = {};
-  let total = 0, unidades = 0;
+  let total = 0, unidades = 0, descontos = 0, qtdDescontos = 0;
   for (const v of validas) {
     total += v.total; porPag[v.pagamento] += v.total;
+    if (v.desconto) { descontos += v.desconto; qtdDescontos++; }
     const h = new Date(v.ts).getHours(); horas[h] = (horas[h] || 0) + v.total;
     for (const i of v.itens) {
       const p = prod[i.nome] || (prod[i.nome] = { nome: i.nome, qtd: 0, total: 0 });
       p.qtd += i.qtd; p.total += i.qtd * i.preco;
-      const cad = prodPorNome(i.nome);
-      if (cad && cad.cat !== 'bebidas') unidades += i.qtd;
+      unidades += i.qtd;
     }
   }
   const soma = tipo => c.movimentos.filter(m => m.tipo === tipo).reduce((a, m) => a + m.valor, 0);
   const sangrias = soma('sangria'), suprimentos = soma('suprimento');
   return {
     qtdVendas: validas.length, qtdCanceladas: c.vendas.length - validas.length,
-    total, porPag, sangrias, suprimentos, horas, unidades,
+    total, porPag, sangrias, suprimentos, horas, unidades, descontos, qtdDescontos,
     esperadoDinheiro: c.trocoInicial + porPag.dinheiro + suprimentos - sangrias,
     ticket: validas.length ? Math.round(total / validas.length) : 0,
     produtos: Object.values(prod).sort((a, b) => b.qtd - a.qtd),
@@ -725,9 +947,9 @@ function confirmar(title, texto, label, cls, fn) {
   modal({ title, body: `<p>${texto}</p>`, actions: [{ label: 'Voltar' }, { label, cls, onClick: fn }] });
 }
 let toastT;
-function toast(msg) {
+function toast(msg, ms) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2400);
 }
 function animarValor(el, de, para) {
   const t0 = performance.now(), d = 380;
@@ -754,16 +976,22 @@ function topbar() {
   const goal = meta
     ? `<button class="goal" id="goal" title="Clique para mudar a meta"><div class="lbl"><span>Meta do dia</span><span><b class="num">${brl(r ? r.total : 0)}</b> / ${brl(meta)}</span></div><div class="bar"><i style="width:${Math.min(100, (r ? r.total : 0) / meta * 100)}%"></i></div></button>`
     : `<button class="btn sm" id="goal">🎯 Definir meta do dia</button>`;
+  const pend = pendentes();
+  // só aparece depois que um envio falhou (numa gravação normal, a fila esvazia em segundos)
+  const sync = pend.ops && (ultimoErroEnvio || abertoOffline)
+    ? `<button class="pill warn sync ${enviando ? 'girando' : ''}" id="sync" title="${esc(enviando ? 'Enviando…' : (ultimoErroEnvio ? ultimoErroEnvio + ' ' : '') + 'Clique para tentar enviar agora')}">${ICON_NUVEM}${textoPendentes(pend)}</button>`
+    : abertoOffline ? `<button class="pill warn sync" id="sync" title="Clique para tentar reconectar">${ICON_NUVEM}Sem conexão · dados deste computador</button>` : '';
   $('#topbar').innerHTML = `
     <button class="hello" id="hello" title="Editar perfil"><h1>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}${op ? ', ' + esc(op) : ''} 👋 <span class="pen">✏️</span></h1>
       <p>${S.perfil.loja ? `<b style="color:var(--ink-2)">${esc(S.perfil.loja)}</b> · ` : ''}${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</p></button>
     <div class="sp"></div>
-    ${goal}${pill}`;
+    ${sync}${goal}${pill}`;
   $('#avatar').textContent = op ? iniciais(op) : '🙂';
   document.title = S.perfil.loja ? `Caixa · ${S.perfil.loja}` : 'Caixa Salgados';
   $$('#rail [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === (view === 'vender' ? 'painel' : view === 'fechar' ? voltarPara : view)));
   $('#goal').onclick = metaModal;
   $('#hello').onclick = perfilModal;
+  if ($('#sync')) $('#sync').onclick = () => sincronizar(true);
   $$('#topbar [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
 function go(v) {
@@ -772,11 +1000,11 @@ function go(v) {
   view = v; render();
 }
 $('#rail').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
-async function alternarTema() {
-  S.config.tema = S.config.tema === 'dark' ? 'light' : 'dark';
-  if (!(await salvar())) return;
-  document.documentElement.dataset.theme = S.config.tema;
-  render();
+function alternarTema() {
+  const novo = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = novo;
+  try { localStorage.setItem('caixa-tema', novo); } catch (e) { /* navegador sem armazenamento: vale só nesta sessão */ }
+  if (S) render();
 }
 $('#theme').onclick = alternarTema;
 $('#avatar').onclick = perfilModal;
@@ -797,10 +1025,9 @@ function perfilModal() {
     } }],
     onOpen: m => {
       m.querySelector('#pf-nome').addEventListener('input', e => { m.querySelector('#pf-ini').textContent = e.target.value.trim() ? iniciais(e.target.value) : '🙂'; });
-      m.querySelector('#pf-tema').onclick = async e => {
-        const botao = e.currentTarget;
-        await alternarTema();
-        botao.textContent = S.config.tema === 'dark' ? '☀️ Usar tema claro' : '🌙 Usar tema escuro';
+      m.querySelector('#pf-tema').onclick = e => {
+        alternarTema();
+        e.currentTarget.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️ Usar tema claro' : '🌙 Usar tema escuro';
       };
     },
   });
@@ -877,13 +1104,13 @@ function vVender() {
   return `<div class="pos">
     <section>
       <div class="toolbar">
-        <button class="btn sm back" id="voltarPainel" title="Voltar ao painel (Esc)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Painel</button>
+        <button class="btn sm back" id="voltarPainel" title="Voltar para Vendas (Esc)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Vendas</button>
         <div class="chips">${chips}</div>
         <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="busca" placeholder="Buscar produto" value="${esc(busca)}" aria-label="Buscar produto"><span class="kbd">/</span></label>
       </div>
       <div class="grid" id="grid"></div>
-      <div class="hint"><span><span class="kbd">1</span>–<span class="kbd">9</span> adiciona produto</span><span>Clique direito tira 1</span><span><span class="kbd">Enter</span> finaliza</span><span><span class="kbd">/</span> busca</span><span><span class="kbd">C</span> cliente</span><span><span class="kbd">Esc</span> volta ao painel</span><span id="top1" style="margin-left:auto"></span></div>
+      <div class="hint"><span><span class="kbd">1</span>–<span class="kbd">9</span> adiciona produto</span><span>Clique direito tira 1</span><span><span class="kbd">Enter</span> finaliza</span><span><span class="kbd">/</span> busca</span><span><span class="kbd">C</span> cliente</span><span><span class="kbd">D</span> desconto</span><span><span class="kbd">Esc</span> volta para Vendas</span><span id="top1" style="margin-left:auto"></span></div>
     </section>
     <aside class="panel cart" id="cart"></aside>
   </div>`;
@@ -947,7 +1174,8 @@ function avulsoModal() {
 }
 let totalMostrado = 0;
 function desenharCarrinho() {
-  const tot = totalCarrinho();
+  if (!carrinho.length) { desconto = null; pularCliente = false; }
+  const sub = totalCarrinho(), desc = valorDesconto(sub), tot = sub - desc;
   const n = carrinho.reduce((a, i) => a + i.qtd, 0);
   const itens = carrinho.length ? carrinho.map((i, k) => `
     <li><span class="e" style="--tint:${tint(i.cat)}">${i.emoji}</span>
@@ -963,13 +1191,17 @@ function desenharCarrinho() {
     <div class="ph"><h2>Venda atual<small>${n ? n + (n > 1 ? ' itens' : ' item') : ''}</small></h2><span class="sp"></span>${carrinho.length ? '<button class="linkbtn" id="limpar">Limpar</button>' : ''}</div>
     ${blocoCliente()}
     <ul class="items">${itens}</ul>
-    <div class="sum"><div class="total"><span>Total</span><b id="tot" class="num">${brl(totalMostrado)}</b></div></div>
+    <div class="sum">
+      ${desc ? `<div class="subrow"><span>Subtotal</span><span class="num">${brl(sub)}</span></div>
+      <div class="subrow desc"><button class="linkbtn edit" id="desc" title="Alterar desconto (tecla D)">Desconto${desconto.tipo === 'pct' ? ' ' + fmtPct(desconto.v) + '%' : ''}${desconto.motivo ? ' · ' + esc(desconto.motivo) : ''}</button><span class="num">−${brl(desc)}</span></div>` : ''}
+      <div class="total"><span>Total</span><b id="tot" class="num">${brl(totalMostrado)}</b></div>
+      ${sub && !desc ? '<button class="linkbtn edit" id="desc" title="Tecla D">+ Desconto</button>' : ''}</div>
     <div class="pays">${pays}</div>
     ${pagamento === 'dinheiro' ? `<div class="cash">
       <div class="quick">${tot ? rapidos.map(([l, v]) => `<button data-r="${v}">${l}</button>`).join('') : ''}</div>
       <div class="recv"><div class="field"><label for="rec">Recebido</label><input id="rec" inputmode="decimal" placeholder="R$ 0,00" class="num" value="${esc(recAnterior)}"></div>
       <div class="change" id="chg"><small>Troco</small><b class="num">—</b></div></div></div>` : ''}
-    <button class="go" id="go" ${tot ? '' : 'disabled'}>Finalizar venda <span class="kbd">Enter</span></button>`;
+    <button class="go" id="go" ${sub ? '' : 'disabled'}>Finalizar venda <span class="kbd">Enter</span></button>`;
   const T = $('#tot');
   if (totalMostrado !== tot) { animarValor(T, totalMostrado, tot); T.classList.add('bump'); totalMostrado = tot; }
   $$('#cart .step button').forEach(b => b.onclick = () => {
@@ -989,6 +1221,7 @@ function desenharCarrinho() {
   $$('#cart .pay').forEach(b => b.onclick = () => { pagamento = b.dataset.p; desenharCarrinho(); });
   $$('#cart .quick button').forEach(b => b.onclick = () => { $('#rec').value = num(+b.dataset.r); troco(); });
   if ($('#limpar')) $('#limpar').onclick = () => { carrinho = []; desenharGrade(); desenharCarrinho(); };
+  if ($('#desc')) $('#desc').onclick = descontoModal;
   if ($('#rec')) { $('#rec').oninput = troco; troco(); }
   $('#go').onclick = finalizar;
   $('#cust').onclick = e => { if (e.target.closest('.x')) { clienteSel = null; desenharCarrinho(); return; } escolherClienteModal(); };
@@ -1003,15 +1236,17 @@ function blocoCliente() {
 }
 function troco() {
   const inp = $('#rec'), c = $('#chg'); if (!inp || !c) return;
-  const r = parseMoney(inp.value), t = totalCarrinho();
+  const r = parseMoney(inp.value), t = totalAPagar();
   if (isNaN(r)) { c.className = 'change'; c.innerHTML = '<small>Troco</small><b>—</b>'; return; }
   c.className = 'change ' + (r >= t ? 'ok' : 'bad');
   c.innerHTML = r >= t ? `<small>Troco</small><b class="num">${brl(r - t)}</b>` : `<small>Falta</small><b class="num">${brl(t - r)}</b>`;
 }
+let finalizando = false; // impede registrar a mesma venda duas vezes
 async function finalizar() {
-  if (bancoBloqueado) return;
-  const total = totalCarrinho();
-  if (!total || !S.caixa) return;
+  if (bancoBloqueado || finalizando) return;
+  const sub = totalCarrinho();
+  if (!carrinho.length || !sub || !S.caixa) return;
+  const desc = valorDesconto(sub), total = sub - desc;
   let recebido = null, trocoV = null;
   if (pagamento === 'dinheiro') {
     const raw = $('#rec') ? $('#rec').value.trim() : '';
@@ -1022,30 +1257,324 @@ async function finalizar() {
       recebido = r; trocoV = r - total;
     }
   }
+  // Antes de fechar, pergunta quem está comprando (Enter pula)
+  if (!clienteSel && !pularCliente) { perguntarClienteModal(total); return; }
   const venda = {
     id: uid(), num: S.caixa.vendas.length + 1, ts: Date.now(),
     itens: carrinho.map(i => ({ pid: i.pid, nome: i.nome, preco: i.preco, qtd: i.qtd })),
-    total, pagamento, recebido, troco: trocoV, cancelada: false,
+    subtotal: sub, total, pagamento, recebido, troco: trocoV, cancelada: false,
   };
+  if (desc) { venda.desconto = desc; venda.motivoDesconto = desconto.motivo || ''; }
   const cli = clienteSel && clientePorId(clienteSel);
   if (cli) { venda.clienteId = cli.id; venda.clienteNome = cli.nome; }
   S.caixa.vendas.push(venda);
-  if (!(await salvar())) return;
+  finalizando = true;
+  let ok;
+  try { ok = await salvar({ venda: true }); } finally { finalizando = false; }
+  if (!ok) { pularCliente = false; return; }
   const pg = pagamento;
-  carrinho = []; pagamento = 'dinheiro'; clienteSel = null;
+  carrinho = []; pagamento = 'dinheiro'; clienteSel = null; desconto = null; pularCliente = false;
   render();
+  // Venda registrada: a notinha já aparece pronta, com Imprimir e WhatsApp.
+  // Fecha com qualquer tecla (Enter já começa a próxima venda) ou clicando fora.
   const ov = document.createElement('div'); ov.className = 'modal'; ov.id = 'ok-venda';
-  ov.innerHTML = `<div class="success">
-    <svg class="okmark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
-    <h3>Venda #${venda.num} registrada</h3><div class="muted num">${brl(total)} · ${PAGS[pg]}${cli ? ' · ' + esc(cli.nome) : ''}</div>
-    ${trocoV ? `<div class="troco"><small>Devolver de troco</small><b class="num">${brl(trocoV)}</b></div>` : ''}
-    <div class="timer"><i></i></div></div>`;
+  ov.innerHTML = `<div class="success comnota" role="dialog" aria-label="Venda registrada">
+    <div class="sres">
+      <svg class="okmark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
+      <h3>Venda #${venda.num} registrada</h3><div class="muted num">${brl(total)} · ${PAGS[pg]}${cli ? ' · ' + esc(cli.nome) : ''}${desc ? ' · desconto ' + brl(desc) : ''}</div>
+      ${trocoV ? `<div class="troco"><small>Devolver de troco</small><b class="num">${brl(trocoV)}</b></div>` : ''}
+      <div class="sacts">
+        <button class="btn" data-a="imprimir">🖨️ Imprimir</button>
+        <button class="btn pri wa" data-a="zap">${ICON_WHATS} Enviar no WhatsApp</button>
+        <button class="btn sm" data-a="baixar">Baixar imagem</button>
+      </div>
+      <p class="muted sdica">Aperte qualquer tecla para a próxima venda</p>
+    </div>
+    <div class="snota"><img class="nota-img" alt="Notinha da venda #${venda.num}"></div></div>`;
+  ov.querySelector('.nota-img').src = notaCanvas(venda).toDataURL('image/png');
   document.body.appendChild(ov);
-  const fechar = e => { if (e && e.type === 'keydown') e.stopPropagation(); ov.remove(); document.removeEventListener('keydown', fechar, true); };
-  ov.onclick = fechar;
-  setTimeout(() => { if (ov.isConnected) fechar(); }, trocoV ? 4000 : 2200);
+  const fechar = e => {
+    if (e && e.type === 'keydown') { if (e.key === 'Tab') return; e.stopPropagation(); e.preventDefault(); }
+    ov.remove(); document.removeEventListener('keydown', fechar, true);
+  };
+  const caixa = ov.querySelector('.success');
+  caixa.addEventListener('click', e => {
+    e.stopPropagation();
+    const a = e.target.closest('[data-a]'); if (!a) return;
+    if (a.dataset.a === 'imprimir') imprimirNota(venda);
+    else if (a.dataset.a === 'baixar') notaBlob(venda).then(b => { baixar(nomeNota(venda), b, 'image/png'); toast('Imagem salva em Downloads'); });
+    else if (telefoneDaVenda(venda)) enviarImagemWhats(venda, telefoneDaVenda(venda));
+    else { fechar(); notaModal(venda.id, true); } // sem telefone: pede o número
+  });
+  ov.onclick = () => fechar();
   setTimeout(() => document.addEventListener('keydown', fechar, true), 150);
 }
+
+/* Cliente antes de fechar a venda */
+let pularCliente = false;
+function perguntarClienteModal(total) {
+  modal({
+    title: 'Quem está comprando?',
+    body: `<div class="qtot"><span>Venda #${S.caixa.vendas.length + 1} · ${PAGS[pagamento]}</span><b class="num">${brl(total)}</b></div>
+      <div class="field"><label for="qc-q">Buscar cliente</label><input id="qc-q" placeholder="Nome ou telefone" autocomplete="off"></div>
+      <ul class="pick" id="qc-lista"></ul>
+      <p class="muted" style="font-size:12px;margin:10px 0 0">Com a busca vazia, <span class="kbd">Enter</span> vende sem cliente.</p>`,
+    actions: [
+      { label: '+ Cadastrar novo', onClick: () => {
+        const t = $('#qc-q').value.trim();
+        setTimeout(() => {
+          clienteModal(null, c => { clienteSel = c.id; desenharCarrinho(); finalizar(); }, soDigitos(t) ? '' : t);
+          if (soDigitos(t)) { const tel = $('#cl-tel'); tel.value = t; tel.dispatchEvent(new Event('input')); }
+        }, 0);
+      } },
+      { label: 'Vender sem cliente', onClick: () => { pularCliente = true; setTimeout(finalizar, 0); } },
+    ],
+    onOpen: m => {
+      const q = m.querySelector('#qc-q'), ul = m.querySelector('#qc-lista');
+      const stats = new Map(S.clientes.map(c => [c.id, statsCliente(c.id)]));
+      const escolher = id => { clienteSel = id; fecharModal(); desenharCarrinho(); finalizar(); };
+      const desenhar = () => {
+        const lista = S.clientes.filter(c => busca2(c, q.value))
+          .sort((a, b) => stats.get(b.id).n - stats.get(a.id).n || (stats.get(b.id).ultimo || 0) - (stats.get(a.id).ultimo || 0) || a.nome.localeCompare(b.nome, 'pt-BR'));
+        ul.innerHTML = lista.length ? lista.slice(0, q.value.trim() ? 30 : 5).map(c => {
+          const st = stats.get(c.id);
+          return `<li><button type="button" data-c="${c.id}"><span class="ini">${esc(iniciais(c.nome))}</span><span><b>${esc(c.nome)}</b><br><small>${c.telefone ? esc(fmtTel(c.telefone)) : 'sem telefone'}</small></span><small>${st.n} pedido${st.n === 1 ? '' : 's'}</small></button></li>`;
+        }).join('') : `<li class="empty">${S.clientes.length ? 'Nenhum cliente encontrado' : 'Nenhum cliente cadastrado ainda'}</li>`;
+        ul.querySelectorAll('[data-c]').forEach(b => b.onclick = () => escolher(b.dataset.c));
+      };
+      q.oninput = desenhar;
+      q.onkeydown = e => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault(); e.stopPropagation(); // o Enter não pode chegar ao atalho "finalizar" da tela
+        if (!q.value.trim()) { pularCliente = true; fecharModal(); finalizar(); return; }
+        const f = ul.querySelector('[data-c]'); if (f) f.click();
+      };
+      desenhar();
+    },
+  });
+}
+
+/* Desconto na venda */
+let desconto = null; // { tipo: 'valor' | 'pct', v: centavos ou percentual, motivo }
+function valorDesconto(sub = totalCarrinho()) {
+  if (!desconto || !sub) return 0;
+  const d = desconto.tipo === 'pct' ? Math.round(sub * desconto.v / 100) : desconto.v;
+  return Math.max(0, Math.min(sub, d));
+}
+const totalAPagar = () => totalCarrinho() - valorDesconto();
+const fmtPct = v => String(Math.round(v * 10) / 10).replace('.', ',');
+function descontoModal() {
+  const sub = totalCarrinho(); if (!sub) return;
+  let tipo = desconto ? desconto.tipo : 'valor';
+  modal({
+    title: 'Desconto na venda',
+    body: `<div class="seg" role="tablist" style="margin-bottom:14px"><button type="button" role="tab" data-t="valor">Em R$</button><button type="button" role="tab" data-t="pct">Em %</button></div>
+      <div class="field"><label for="ds-v" id="ds-l">Valor do desconto</label><input id="ds-v" class="big num" inputmode="decimal" autocomplete="off"></div>
+      <div class="quick" id="ds-q"></div>
+      <div class="field"><label for="ds-m">Motivo (opcional)</label><input id="ds-m" maxlength="80" placeholder="Ex.: cliente fiel, salgado do dia anterior" value="${esc(desconto ? desconto.motivo : '')}"></div>
+      <div class="kv" style="border:0;margin-top:6px"><span>Subtotal ${brl(sub)}</span><b class="num" id="ds-prev"></b></div>`,
+    actions: [
+      ...(desconto ? [{ label: 'Remover desconto', cls: 'danger', onClick: () => { desconto = null; desenharCarrinho(); toast('Desconto removido'); } }] : []),
+      { label: 'Cancelar' },
+      { label: 'Aplicar', cls: 'pri', onClick: () => {
+        const d = lerDesconto(tipo, $('#ds-v').value, sub);
+        if (d.erro) { toast(d.erro); return false; }
+        desconto = { tipo, v: d.v, motivo: $('#ds-m').value.trim() };
+        desenharCarrinho(); toast('Desconto de ' + brl(valorDesconto()) + ' aplicado');
+      } },
+    ],
+    onOpen: m => {
+      const inp = m.querySelector('#ds-v');
+      const prever = () => {
+        const d = lerDesconto(tipo, inp.value, sub);
+        m.querySelector('#ds-prev').textContent = d.erro ? '' : 'Total: ' + brl(sub - (tipo === 'pct' ? Math.round(sub * d.v / 100) : d.v));
+      };
+      const mudar = (t, manter) => {
+        tipo = t;
+        m.querySelectorAll('[data-t]').forEach(b => { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
+        m.querySelector('#ds-l').textContent = t === 'pct' ? 'Percentual de desconto' : 'Valor do desconto';
+        inp.placeholder = t === 'pct' ? 'Ex.: 10' : 'R$ 0,00';
+        if (!manter) inp.value = '';
+        const q = m.querySelector('#ds-q');
+        q.innerHTML = (t === 'pct' ? [5, 10, 15, 20].map(v => `<button type="button" data-v="${v}">${v}%</button>`)
+          : [100, 200, 500, 1000].filter(v => v < sub).map(v => `<button type="button" data-v="${num(v)}">${brl(v)}</button>`)).join('');
+        q.querySelectorAll('button').forEach(b => b.onclick = () => { inp.value = b.dataset.v; prever(); inp.focus(); });
+        prever();
+      };
+      m.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { mudar(b.dataset.t); inp.focus(); });
+      if (desconto) inp.value = desconto.tipo === 'pct' ? fmtPct(desconto.v) : num(desconto.v);
+      inp.oninput = prever;
+      mudar(tipo, true);
+    },
+  });
+}
+function lerDesconto(tipo, raw, sub) {
+  raw = String(raw).trim();
+  if (!raw) return { erro: 'Digite o desconto' };
+  if (tipo === 'pct') {
+    const v = Number(raw.replace('%', '').replace(',', '.'));
+    if (!(v > 0) || v > 100) return { erro: 'Use um percentual entre 0 e 100' };
+    return { v };
+  }
+  const v = parseMoney(raw);
+  if (!(v > 0)) return { erro: 'Digite um valor válido' };
+  if (v > sub) return { erro: 'O desconto é maior que o subtotal' };
+  return { v };
+}
+
+/* Notinha (comprovante sem valor fiscal) */
+const vendaPorId = id => todasVendas().find(v => v.id === id);
+const subtotalDe = v => v.subtotal || v.total + (v.desconto || 0);
+function notaHTML(v) {
+  const loja = S.perfil.loja || 'Caixa Salgados';
+  return `<div class="nota num">
+    <div class="c big">${esc(loja.toUpperCase())}</div>
+    <div class="c">Comprovante de venda nº ${v.num}</div>
+    <div class="c">${data(v.ts)} · ${hora(v.ts)}</div>
+    <hr>
+    ${v.itens.map(i => `<div class="r"><span>${i.qtd}× ${esc(i.nome)}</span><span>${num(i.preco * i.qtd)}</span></div>`).join('')}
+    <hr>
+    ${v.desconto ? `<div class="r"><span>Subtotal</span><span>${num(subtotalDe(v))}</span></div>
+    <div class="r"><span>Desconto${v.motivoDesconto ? ' (' + esc(v.motivoDesconto) + ')' : ''}</span><span>−${num(v.desconto)}</span></div>` : ''}
+    <div class="r big"><span>TOTAL</span><span>${brl(v.total)}</span></div>
+    <div class="r"><span>Pagamento</span><span>${PAGS[v.pagamento]}</span></div>
+    ${v.recebido ? `<div class="r"><span>Recebido</span><span>${num(v.recebido)}</span></div><div class="r"><span>Troco</span><span>${num(v.troco || 0)}</span></div>` : ''}
+    ${v.clienteNome ? `<div class="r"><span>Cliente</span><span>${esc(v.clienteNome)}</span></div>` : ''}
+    <hr>
+    <div class="c aviso">DOCUMENTO SEM VALOR FISCAL</div>
+    <div class="c">Obrigado pela preferência!</div>
+  </div>`;
+}
+/* Notinha em imagem (PNG vertical): largura fixa, altura conforme a quantidade de itens */
+function notaCanvas(v) {
+  const loja = S.perfil.loja || 'Caixa Salgados';
+  const W = 330, P = 22, ESC = 2, GAP = 12, MIN_H = Math.round(W * 1.4); // sempre mais alta que larga
+  const F = 'Consolas, "Cascadia Mono", ui-monospace, "Courier New", monospace';
+  const c = document.createElement('canvas'); let ctx = c.getContext('2d');
+  const fonte = (tam, neg) => { ctx.font = `${neg ? '700 ' : ''}${tam}px ${F}`; };
+  // quebra o texto em linhas que cabem na largura
+  const quebrar = (txt, max) => {
+    const out = []; let linha = '';
+    String(txt).split(/\s+/).forEach(p => {
+      while (ctx.measureText(p).width > max) { // palavra maior que a linha
+        let k = p.length; while (k > 1 && ctx.measureText(p.slice(0, k)).width > max) k--;
+        if (linha) { out.push(linha); linha = ''; }
+        out.push(p.slice(0, k)); p = p.slice(k);
+      }
+      const t = linha ? linha + ' ' + p : p;
+      if (ctx.measureText(t).width <= max) linha = t; else { out.push(linha); linha = p; }
+    });
+    if (linha) out.push(linha);
+    return out.length ? out : [''];
+  };
+  // desenha (ou só mede, quando pintar = false) e devolve a altura total
+  const montar = pintar => {
+    let y = P + 4;
+    const centro = (txt, tam, neg) => {
+      fonte(tam, neg); const lh = Math.round(tam * 1.45);
+      quebrar(txt, W - 2 * P).forEach(l => { if (pintar) { ctx.textAlign = 'center'; ctx.fillText(l, W / 2, y + tam); } y += lh; });
+    };
+    const linha = (esq, dir, tam, neg) => {
+      fonte(tam, neg); const lh = Math.round(tam * 1.45); const wd = ctx.measureText(dir).width;
+      quebrar(esq, W - 2 * P - wd - GAP).forEach((l, i) => {
+        if (pintar) { ctx.textAlign = 'left'; ctx.fillText(l, P, y + tam); if (i === 0) { ctx.textAlign = 'right'; ctx.fillText(dir, W - P, y + tam); } }
+        y += lh;
+      });
+    };
+    const traco = () => {
+      y += 7;
+      if (pintar) { ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#555'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(P, y + .5); ctx.lineTo(W - P, y + .5); ctx.stroke(); ctx.restore(); }
+      y += 9;
+    };
+    centro(loja.toUpperCase(), 19, true);
+    centro(`Comprovante de venda nº ${v.num}`, 14);
+    centro(`${data(v.ts)} · ${hora(v.ts)}`, 14);
+    traco();
+    v.itens.forEach(i => linha(`${i.qtd}× ${i.nome}`, num(i.preco * i.qtd), 15));
+    traco();
+    if (v.desconto) {
+      linha('Subtotal', num(subtotalDe(v)), 14);
+      linha('Desconto' + (v.motivoDesconto ? ' (' + v.motivoDesconto + ')' : ''), '−' + num(v.desconto), 14);
+    }
+    y += 2; linha('TOTAL', brl(v.total), 18, true); y += 2;
+    linha('Pagamento', PAGS[v.pagamento], 14);
+    if (v.recebido) { linha('Recebido', num(v.recebido), 14); linha('Troco', num(v.troco || 0), 14); }
+    if (v.clienteNome) linha('Cliente', v.clienteNome, 14);
+    traco();
+    centro('DOCUMENTO SEM VALOR FISCAL', 12, true);
+    centro(v.clienteNome ? `Obrigado, ${v.clienteNome.split(' ')[0]}!` : 'Obrigado pela preferência!', 14);
+    return y + P;
+  };
+  const hc = Math.ceil(montar(false)), H = Math.max(MIN_H, hc);
+  c.width = W * ESC; c.height = H * ESC; ctx = c.getContext('2d'); ctx.scale(ESC, ESC);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.translate(0, Math.floor((H - hc) / 2)); // nota curta fica centralizada na altura mínima
+  ctx.fillStyle = '#111'; ctx.textBaseline = 'alphabetic';
+  montar(true);
+  return c;
+}
+const notaBlob = v => new Promise(res => notaCanvas(v).toBlob(res, 'image/png'));
+const nomeNota = v => `notinha-venda-${v.num}.png`;
+// WhatsApp: o link não anexa arquivos. No computador a imagem vai para a área de transferência e a conversa abre
+// para colar (Ctrl+V); no celular abre o menu de compartilhar do sistema com a imagem.
+function enviarImagemWhats(v, tel) {
+  const blobP = notaBlob(v);
+  const d = soDigitos(tel); const fone = d.length >= 12 ? d : d ? '55' + d : '';
+  const salvarArquivo = () => blobP.then(b => { baixar(nomeNota(v), b, 'image/png'); toast('Imagem da notinha salva em Downloads. Anexe no WhatsApp.', 6000); });
+  if (navigator.canShare && matchMedia('(pointer: coarse)').matches) {
+    blobP.then(b => {
+      const f = new File([b], nomeNota(v), { type: 'image/png' });
+      if (!navigator.canShare({ files: [f] })) throw new Error('sem compartilhamento');
+      return navigator.share({ files: [f] });
+    }).catch(e => { if (!e || e.name !== 'AbortError') salvarArquivo(); });
+    return;
+  }
+  let copia;
+  try { copia = navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP })]); } catch (e) { copia = Promise.reject(e); }
+  window.open(`https://wa.me/${fone}`, '_blank', 'noopener');
+  copia.then(() => toast('Notinha copiada. Na conversa do WhatsApp, aperte Ctrl+V e envie.', 7000), salvarArquivo);
+}
+function telefoneDaVenda(v) {
+  const c = v.clienteId && clientePorId(v.clienteId);
+  return c && c.telefone ? c.telefone : '';
+}
+function enviarNotaWhats(v) {
+  const tel = telefoneDaVenda(v);
+  if (tel) enviarImagemWhats(v, tel);
+  else notaModal(v.id, true); // sem telefone: abre a notinha com o campo de telefone em foco
+}
+function imprimirNota(v) {
+  const area = $('#print-area');
+  area.innerHTML = notaHTML(v);
+  document.body.classList.add('imprimindo');
+  const limpar = () => { document.body.classList.remove('imprimindo'); area.innerHTML = ''; window.removeEventListener('afterprint', limpar); };
+  window.addEventListener('afterprint', limpar);
+  window.print();
+  setTimeout(limpar, 1000);
+}
+function notaModal(id, focarTel) {
+  const v = vendaPorId(id); if (!v) return;
+  modal({
+    title: `Notinha da venda #${v.num}`,
+    body: `<div class="nota-prev"><img class="nota-img" alt="Notinha da venda #${v.num}"></div>
+      <div class="field" style="margin-top:16px"><label for="nt-tel">WhatsApp do cliente</label><input id="nt-tel" inputmode="tel" placeholder="(84) 99999-9999 ou deixe vazio para escolher o contato" value="${esc(fmtTel(telefoneDaVenda(v)))}"></div>`,
+    actions: [
+      { label: 'Baixar imagem', onClick: () => { notaBlob(v).then(b => { baixar(nomeNota(v), b, 'image/png'); toast('Imagem salva em Downloads'); }); return false; } },
+      { label: 'Imprimir', onClick: () => { imprimirNota(v); return false; } },
+      { label: 'Enviar no WhatsApp', cls: 'pri wa', onClick: () => {
+        const tel = soDigitos($('#nt-tel').value);
+        if (tel && tel.length < 10) { toast('Telefone incompleto — use DDD + número'); return false; }
+        enviarImagemWhats(v, tel);
+      } },
+    ],
+    onOpen: m => {
+      m.querySelector('.nota-img').src = notaCanvas(v).toDataURL('image/png');
+      const t = m.querySelector('#nt-tel'); mascaraTel(t);
+      setTimeout(() => { if (focarTel) t.focus(); else m.querySelector('.mactions .pri').focus(); }, 0);
+    },
+  });
+}
+const ICON_WHATS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>';
 
 /* Atalhos de teclado */
 document.addEventListener('keydown', e => {
@@ -1064,6 +1593,7 @@ document.addEventListener('keydown', e => {
   if (view !== 'vender') return;
   if (e.key === '/' && !digitando) { e.preventDefault(); $('#busca').focus(); return; }
   if ((e.key === 'c' || e.key === 'C') && !digitando && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); escolherClienteModal(); return; }
+  if ((e.key === 'd' || e.key === 'D') && !digitando && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); descontoModal(); return; }
   if (e.key === 'Enter' && (!digitando || document.activeElement.id === 'rec')) { e.preventDefault(); finalizar(); return; }
   if (!digitando && !e.ctrlKey && !e.altKey && /^[1-9]$/.test(e.key)) { const p = visiveis()[+e.key - 1]; if (p) adicionar(p.id); }
 });
@@ -1080,24 +1610,19 @@ function vPainel() {
       <div class="kv"><span>Vendas · ticket médio</span><b class="num">${u.resumo.qtdVendas} · ${brl(u.resumo.ticket)}</b></div>
       <div class="kv" style="border:0"><span>Diferença na gaveta</span><b class="num" style="color:${u.diferenca === 0 ? 'var(--money)' : 'var(--danger)'}">${textoDif(u.diferenca)}</b></div>
       <button class="btn sm" style="margin-top:8px" onclick="fech={...novoFech(),passo:3,id:'${u.id}'};voltarPara='painel';view='fechar';render()">Ver comprovante</button></div>` : '';
-    return `<div>${hero('☀️', 'Caixa fechado', 'Abra o caixa informando o troco que está na gaveta. O painel mostra as vendas do dia em tempo real.', '<button class="btn pri" style="font-size:17px;padding:14px 28px" onclick="abrirCaixaModal()">Abrir caixa</button>')}${ultimo}</div>`;
+    return `<div>${hero('☀️', 'Caixa fechado', 'Abra o caixa informando o troco que está na gaveta. A tela Vendas mostra as vendas do dia em tempo real.', '<button class="btn pri" style="font-size:17px;padding:14px 28px" onclick="abrirCaixaModal()">Abrir caixa</button>')}${ultimo}</div>`;
   }
   const c = S.caixa, r = resumo(c);
-  const ult = S.historico[S.historico.length - 1];
-  let delta = '';
-  if (ult && ult.resumo.total && r.total) {
-    const pct = Math.round((r.total - ult.resumo.total) / ult.resumo.total * 100);
-    delta = `<div class="d ${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct)}% vs. último fechamento</div>`;
-  } else delta = `<div class="d">desde ${hora(c.abertoEm)}</div>`;
-  const kpi = (ic, l, v, d) => `<div class="panel kpi"><div class="l"><span class="ic">${ic}</span>${l}</div><div class="v num">${v}</div>${d}</div>`;
-  const top = r.produtos.slice(0, 6), max = top.length ? top[0].qtd : 1, totPay = r.total || 1;
-  const feed = c.vendas.slice().reverse().map(v => `<li class="${v.cancelada ? 'x' : ''}">
-    <span class="n muted num">#${v.num}</span><span class="h num">${hora(v.ts)}</span>
-    <span class="it" title="${esc(v.itens.map(i => i.qtd + '× ' + i.nome).join(', '))}">${v.clienteNome ? `<span class="ctag">👤 ${esc(v.clienteNome)}</span> ` : ''}${esc(v.itens.map(i => i.qtd + '× ' + i.nome).join(', '))}${v.cancelada && v.motivoCancelamento ? ' — ' + esc(v.motivoCancelamento) : ''}</span>
-    <span class="tag">${v.cancelada ? 'Cancelada' : PAGS[v.pagamento]}</span>
-    <span class="val num">${brl(v.total)}</span>
-    ${v.cancelada ? '<span></span>' : `<button class="cx" data-cancel="${v.id}" title="Cancelar venda" aria-label="Cancelar venda ${v.num}">×</button>`}</li>`).join('');
+  const feed = c.vendas.slice().reverse().map(v => linhaVenda(v, true)).join('');
   const movs = c.movimentos.map(m => `<div class="kv"><span>${hora(m.ts)} · ${m.tipo === 'sangria' ? '− Sangria' : '+ Suprimento'}${m.motivo ? ' · ' + esc(m.motivo) : ''}</span><b class="num">${brl(m.valor)}</b></div>`).join('');
+  // clientes atendidos neste caixa (mais recentes primeiro), completando com os últimos cadastrados
+  const ids = [];
+  c.vendas.slice().reverse().forEach(v => { if (v.clienteId && clientePorId(v.clienteId) && !ids.includes(v.clienteId)) ids.push(v.clienteId); });
+  S.clientes.slice().sort((a, b) => (b.criadoEm || 0) - (a.criadoEm || 0)).forEach(cl => { if (!ids.includes(cl.id)) ids.push(cl.id); });
+  const cls = ids.map(id => {
+    const cl = clientePorId(id), s = statsCliente(id);
+    return `<li><button data-cli="${cl.id}"><span class="ini">${esc(iniciais(cl.nome))}</span><span class="nm">${esc(cl.nome)}<small>${cl.telefone ? esc(fmtTel(cl.telefone)) : 'sem telefone'}</small></span><small class="num">${s.n} pedido${s.n === 1 ? '' : 's'}</small></button></li>`;
+  }).join('');
   return `<div>
     <div class="sellbar panel">
       <button class="go sell" id="registrar">${ICON_SACOLA} Registrar venda <span class="kbd">Enter</span></button>
@@ -1107,39 +1632,48 @@ function vPainel() {
         <button class="btn sm" onclick="movimentoModal('suprimento')">+ Suprimento</button>
       </div>
       <button class="go sell red" id="fecharCx">${ICON_CAIXA} Fechar caixa</button></div>
-    <div class="kpis">
-      ${kpi('💰', 'Faturamento', brl(r.total), delta)}
-      ${kpi('🧾', 'Vendas', r.qtdVendas, `<div class="d ${r.qtdCanceladas ? 'down' : ''}">${r.qtdCanceladas} cancelada${r.qtdCanceladas === 1 ? '' : 's'}</div>`)}
-      ${kpi('🎯', 'Ticket médio', brl(r.ticket), '<div class="d">por venda</div>')}
-      ${kpi('🥟', 'Salgados vendidos', r.unidades + ' un.', '<div class="d">sem contar bebidas</div>')}
+    <div class="pgrid">
+      <section class="panel"><div class="ph"><h2>Gaveta</h2><span class="sp"></span><span class="muted" style="font-size:12px">dinheiro em espécie</span></div><div class="pb">
+        <div class="kv"><span>Troco inicial</span><b class="num">${brl(c.trocoInicial)}</b></div>
+        ${movs || '<div class="kv"><span class="muted">Nenhuma sangria ou suprimento</span><b></b></div>'}
+        <div class="kv"><span>Vendas em dinheiro</span><b class="num">${brl(r.porPag.dinheiro)}</b></div>
+        <div class="kv total" style="border:0"><span>Dinheiro esperado agora</span><b class="num">${brl(r.esperadoDinheiro)}</b></div>
+      </div></section>
+      <section class="panel pclis"><div class="ph"><h2>Clientes <span class="muted num" style="font-weight:600">${ids.length}</span></h2><span class="sp"></span>
+        <button class="btn sm" id="pNovoCli">+ Novo cliente</button><button class="btn sm" data-go="clientes">Ver todos</button></div>
+        <div class="pb">${cls ? `<ul class="pcli">${cls}</ul>` : '<p class="muted" style="margin:0">Nenhum cliente cadastrado ainda.</p>'}</div></section>
     </div>
-    <div class="dash">
-      <div class="col">
-        <section class="panel"><div class="ph"><h2>Vendas por hora</h2><span class="sp"></span><span class="muted" style="font-size:12px">passe o mouse nas barras</span></div><div class="pb chart" id="chart"></div></section>
-        <section class="panel"><div class="ph"><h2>Vendas</h2><span class="sp"></span><span class="muted" style="font-size:12px">× cancela uma venda</span></div><div class="pb">${feed ? `<ul class="feed">${feed}</ul>` : '<p class="muted" style="margin:0">Nenhuma venda ainda.</p>'}</div></section>
-      </div>
-      <div class="col">
-        <section class="panel"><div class="ph"><h2>Mais vendidos</h2></div><div class="pb">${top.length ? `<ul class="rank">
-          ${top.map(p => `<li><span class="e">${emojiDe(p.nome)}</span><div><div class="t"><span>${esc(p.nome)}</span><small class="num">${brl(p.total)}</small></div><div class="bar"><i style="width:${p.qtd / max * 100}%"></i></div></div><span class="q num">${p.qtd}</span></li>`).join('')}
-        </ul>` : '<p class="muted" style="margin:0">Ainda sem vendas.</p>'}</div></section>
-        <section class="panel"><div class="ph"><h2>Formas de pagamento</h2></div><div class="pb payrows">
-          ${Object.entries(PAGS).map(([k, n]) => `<div class="payrow"><div class="t"><span>${n}<small>${Math.round(r.porPag[k] / totPay * 100)}%</small></span><span class="num">${brl(r.porPag[k])}</span></div><div class="bar"><i style="width:${r.porPag[k] / totPay * 100}%"></i></div></div>`).join('')}
-        </div></section>
-        <section class="panel"><div class="ph"><h2>Gaveta</h2></div><div class="pb">
-          <div class="kv"><span>Troco inicial</span><b class="num">${brl(c.trocoInicial)}</b></div>
-          ${movs}
-          <div class="kv total" style="border:0"><span>Dinheiro esperado agora</span><b class="num">${brl(r.esperadoDinheiro)}</b></div>
-        </div></section>
-      </div>
-    </div></div>`;
+    <section class="panel"><div class="ph"><h2>Vendas de hoje <span class="muted num" style="font-weight:600">${r.qtdVendas}</span></h2><span class="sp"></span>
+      <button class="linkbtn rel" id="verRel">Ver relatório do dia</button></div>
+      <div class="pb">${feed ? `<ul class="feed">${feed}</ul>` : '<p class="muted" style="margin:0">Nenhuma venda ainda. Aperte Enter para registrar a primeira.</p>'}</div></section>
+  </div>`;
+}
+// Uma linha da lista de vendas (Painel e Relatórios). podeCancelar só no caixa aberto.
+function linhaVenda(v, podeCancelar) {
+  const itens = esc(v.itens.map(i => i.qtd + '× ' + i.nome).join(', '));
+  return `<li class="${v.cancelada ? 'x' : ''}">
+    <span class="n muted num">#${v.num}</span><span class="h num">${hora(v.ts)}</span>
+    <span class="it" title="${itens}">${v.clienteNome ? `<span class="ctag">${esc(v.clienteNome)}</span> ` : ''}${itens}${v.desconto ? ` <span class="dtag num">−${brl(v.desconto)}</span>` : ''}${v.cancelada && v.motivoCancelamento ? ' — ' + esc(v.motivoCancelamento) : ''}</span>
+    <span class="tag">${v.cancelada ? 'Cancelada' : PAGS[v.pagamento]}</span>
+    <span class="val num">${brl(v.total)}</span>
+    <span class="acts">${v.cancelada ? '' : `<button class="nt" data-nota="${v.id}" title="Notinha da venda" aria-label="Notinha da venda ${v.num}">${ICON_NOTA}</button>`}${podeCancelar && !v.cancelada ? `<button class="cx" data-cancel="${v.id}" title="Cancelar venda" aria-label="Cancelar venda ${v.num}">×</button>` : ''}</span></li>`;
+}
+function ligarVendas() {
+  $$('[data-cancel]').forEach(b => b.onclick = () => cancelarVenda(b.dataset.cancel));
+  $$('[data-nota]').forEach(b => b.onclick = () => notaModal(b.dataset.nota));
 }
 function posPainel() {
   if (!S.caixa) return;
   $('#registrar').onclick = () => go('vender');
   $('#fecharCx').onclick = () => go('fechar');
-  $$('[data-cancel]').forEach(b => b.onclick = () => cancelarVenda(b.dataset.cancel));
-  graficoHoras(S.caixa, $('#chart'));
+  $('#verRel').onclick = () => { rel = { modo: 'dia', ref: Date.now() }; go('relatorios'); };
+  $('#pNovoCli').onclick = () => clienteModal(null, () => render());
+  $$('#view [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  $$('[data-cli]').forEach(b => b.onclick = () => { cliAberto = b.dataset.cli; cliBusca = ''; go('clientes'); });
+  ligarVendas();
 }
+const ICON_NUVEM = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 11a4 4 0 0 1-1.5 8Z"/><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5"/></svg>';
+const ICON_NOTA = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>';
 const ICON_CAIXA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>';
 const ICON_SACOLA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
 // Barras por hora de um conjunto de vendas
@@ -1152,7 +1686,6 @@ function barrasPorHora(vendas, incluirAgora) {
   for (let h = h0; h <= h1; h++) out.push({ rot: h + 'h', valor: por[h] ? por[h].v : 0, n: por[h] ? por[h].n : 0, titulo: `${h}h–${h + 1}h` });
   return out;
 }
-function graficoHoras(c, el) { graficoBarras(el, barrasPorHora(c.vendas, mesmoDia(c.abertoEm, Date.now())), 'Faturamento por hora'); }
 
 // Gráfico de barras genérico: barras = [{ rot, valor, n, titulo, hoje }]
 function graficoBarras(el, barras, aria) {
@@ -1218,7 +1751,7 @@ function vFechar() {
   const paraRel = voltarPara === 'relatorios';
   const titulo = fech.passo === 3 ? (paraRel ? 'Comprovante de fechamento' : '') : 'Fechar caixa';
   return `<div><div class="toolbar no-print" style="margin:0 0 16px">
-      <button class="btn sm back" id="voltarFech" title="Voltar (Esc)">${ICON_VOLTAR}${paraRel ? '' : ICON_CASA}${paraRel ? 'Relatórios' : 'Painel'}</button>
+      <button class="btn sm back" id="voltarFech" title="Voltar (Esc)">${ICON_VOLTAR}${paraRel ? '' : ICON_CASA}${paraRel ? 'Relatórios' : 'Vendas'}</button>
       ${titulo ? `<h2 style="margin:0;font-size:18px">${titulo}</h2>` : ''}
     </div>${conteudoFechar()}</div>`;
 }
@@ -1370,6 +1903,7 @@ function comprovante(f) {
       ${Object.entries(PAGS).map(([k, n]) => `<div class="kv"><span>${n}</span><b class="num">${brl(r.porPag[k])}</b></div>`).join('')}
       <div class="kv"><span>Vendas · ticket médio</span><b class="num">${r.qtdVendas} · ${brl(r.ticket)}</b></div>
       ${r.qtdCanceladas ? `<div class="kv"><span>Canceladas</span><b class="num">${r.qtdCanceladas}</b></div>` : ''}
+      ${r.descontos ? `<div class="kv"><span>Descontos concedidos</span><b class="num">${brl(r.descontos)} (${r.qtdDescontos})</b></div>` : ''}
       <h4>Gaveta</h4>
       <div class="kv"><span>Troco inicial</span><b class="num">${brl(f.trocoInicial)}</b></div>
       ${r.suprimentos ? `<div class="kv"><span>+ Suprimentos</span><b class="num">${brl(r.suprimentos)}</b></div>` : ''}
@@ -1396,6 +1930,7 @@ function textoWhats(f) {
     '',
     `💰 Total vendido: *${brl(r.total)}* (${r.qtdVendas} vendas)`,
     ...Object.entries(PAGS).map(([k, n]) => `• ${n}: ${brl(r.porPag[k])}`),
+    r.descontos ? `Descontos concedidos: ${brl(r.descontos)}` : null,
     '',
     `Dinheiro esperado: ${brl(r.esperadoDinheiro)}`,
     `Dinheiro contado: ${brl(f.contado)}`,
@@ -1575,7 +2110,7 @@ function escolherClienteModal() {
         novo.textContent = q.value.trim() && !soDigitos(q.value) ? `+ Cadastrar “${q.value.trim()}”` : '+ Cadastrar novo cliente';
       };
       q.oninput = desenhar;
-      q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = ul.querySelector('[data-c]'); if (f) f.click(); } };
+      q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); const f = ul.querySelector('[data-c]'); if (f) f.click(); } };
       novo.onclick = () => {
         const t = q.value.trim();
         clienteModal(null, c => { clienteSel = c.id; desenharCarrinho(); }, soDigitos(t) ? '' : t);
@@ -1703,17 +2238,18 @@ const fechNo = p => S.historico.filter(f => f.abertoEm >= p.ini && f.abertoEm < 
 function agregar(vendas) {
   const ok = vendas.filter(v => !v.cancelada);
   const porPag = { dinheiro: 0, pix: 0, debito: 0, credito: 0 }, prod = Object.create(null), clientes = new Set();
-  let total = 0, unidades = 0;
+  let total = 0, unidades = 0, descontos = 0, qtdDescontos = 0;
   ok.forEach(v => {
     total += v.total; porPag[v.pagamento] += v.total;
+    if (v.desconto) { descontos += v.desconto; qtdDescontos++; }
     if (v.clienteId) clientes.add(v.clienteId);
     v.itens.forEach(i => {
       const p = prod[i.nome] || (prod[i.nome] = { nome: i.nome, qtd: 0, total: 0 });
       p.qtd += i.qtd; p.total += i.qtd * i.preco;
-      const cad = prodPorNome(i.nome); if (cad && cad.cat !== 'bebidas') unidades += i.qtd;
+      unidades += i.qtd;
     });
   });
-  return { total, porPag, unidades, qtdVendas: ok.length, qtdCanceladas: vendas.length - ok.length,
+  return { total, porPag, unidades, descontos, qtdDescontos, qtdVendas: ok.length, qtdCanceladas: vendas.length - ok.length,
     ticket: ok.length ? Math.round(total / ok.length) : 0, clientes: clientes.size,
     produtos: Object.values(prod).sort((a, b) => b.qtd - a.qtd) };
 }
@@ -1741,7 +2277,7 @@ function vRelatorios() {
     const pct = Math.round((v - ant) / ant * 100);
     return `<div class="d ${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct)}% vs. ${anteriorTxt}</div>`;
   };
-  const kpi = (ic, l, v, d) => `<div class="panel kpi"><div class="l"><span class="ic">${ic}</span>${l}</div><div class="v num">${v}</div>${d}</div>`;
+  const kpi = (l, v, d) => `<div class="panel kpi"><div class="l">${l}</div><div class="v num">${v}</div>${d}</div>`;
   const top = a.produtos.slice(0, 8), max = top.length ? top[0].qtd : 1, totPay = a.total || 1;
 
   // Resumo do período
@@ -1757,14 +2293,11 @@ function vRelatorios() {
     <div class="kv"><span>Melhor dia</span><b class="num">${melhor ? `${melhor.titulo} · ${brl(melhor.valor)}` : '—'}</b></div>` : ''}
     <div class="kv"><span>Caixas fechados</span><b class="num">${fechs.length}${aoVivo ? ' + 1 aberto' : ''}</b></div>
     <div class="kv"><span>Diferenças de caixa</span><b class="num" style="color:${difs === 0 ? 'var(--money)' : 'var(--danger)'}">${difs === 0 ? (fechs.length ? '✔ Conferido OK' : '—') : (difs > 0 ? '+' : '−') + brl(Math.abs(difs)) + ` (${comDif} caixa${comDif === 1 ? '' : 's'})`}</b></div>
+    <div class="kv"><span>Descontos concedidos</span><b class="num">${a.qtdDescontos ? `${brl(a.descontos)} (${a.qtdDescontos} venda${a.qtdDescontos === 1 ? '' : 's'})` : '—'}</b></div>
     <div class="kv"><span>Sangrias</span><b class="num">${brl(sangrias)}</b></div>
     <div class="kv" style="border:0"><span>Clientes identificados</span><b class="num">${a.clientes}</b></div>`;
 
-  const feed = rel.modo === 'dia' ? vendas.slice().reverse().map(v => `<li class="${v.cancelada ? 'x' : ''}">
-    <span class="n muted num">#${v.num}</span><span class="h num">${hora(v.ts)}</span>
-    <span class="it" title="${esc(v.itens.map(i => i.qtd + '× ' + i.nome).join(', '))}">${v.clienteNome ? `<span class="ctag">👤 ${esc(v.clienteNome)}</span> ` : ''}${esc(v.itens.map(i => i.qtd + '× ' + i.nome).join(', '))}</span>
-    <span class="tag">${v.cancelada ? 'Cancelada' : PAGS[v.pagamento]}</span>
-    <span class="val num">${brl(v.total)}</span><span></span></li>`).join('') : '';
+  const feed = rel.modo === 'dia' ? vendas.slice().reverse().map(v => linhaVenda(v, false)).join('') : '';
 
   const lista = fechs.slice().reverse();
   const mx = Math.max(1, ...lista.map(f => f.resumo.total));
@@ -1788,10 +2321,10 @@ function vRelatorios() {
       ${aoVivo ? '<span class="livetag">● inclui o caixa aberto</span>' : ''}
     </div>
     <div class="kpis">
-      ${kpi('💰', 'Faturamento', brl(a.total), delta(a.total, aAnt.total))}
-      ${kpi('🧾', 'Vendas', a.qtdVendas, `<div class="d ${a.qtdCanceladas ? 'down' : ''}">${a.qtdCanceladas} cancelada${a.qtdCanceladas === 1 ? '' : 's'}</div>`)}
-      ${kpi('🎯', 'Ticket médio', brl(a.ticket), delta(a.ticket, aAnt.ticket))}
-      ${kpi('🥟', 'Salgados vendidos', a.unidades + ' un.', delta(a.unidades, aAnt.unidades))}
+      ${kpi('Faturamento', brl(a.total), delta(a.total, aAnt.total))}
+      ${kpi('Vendas', a.qtdVendas, `<div class="d ${a.qtdCanceladas ? 'down' : ''}">${a.qtdCanceladas} cancelada${a.qtdCanceladas === 1 ? '' : 's'}</div>`)}
+      ${kpi('Ticket médio', brl(a.ticket), delta(a.ticket, aAnt.ticket))}
+      ${kpi('Itens vendidos', a.unidades + ' un.', delta(a.unidades, aAnt.unidades))}
     </div>
     <div class="dash">
       <div class="col">
@@ -1825,17 +2358,18 @@ function posRelatorios() {
   else graficoBarras($('#rchart'), barrasPorDia(p, vendas), 'Faturamento por dia');
   $$('[data-ver]').forEach(b => b.onclick = () => { fech = { ...novoFech(), passo: 3, id: b.dataset.ver }; voltarPara = 'relatorios'; view = 'fechar'; render(); });
   $$('[data-xls]').forEach(b => b.onclick = () => exportarCSV(b.dataset.xls));
+  ligarVendas();
 }
 function exportarPeriodoCSV(p, vendas) {
   const q = s => '"' + String(s).replace(/"/g, '""') + '"', a = agregar(vendas);
   const L = [[q('Relatório ' + rotuloPeriodo(rel.modo, p))].join(';'), '',
-    ['Data/hora', 'Cliente', 'Itens', 'Pagamento', 'Total (R$)', 'Situação'].join(';')];
+    ['Data/hora', 'Cliente', 'Itens', 'Pagamento', 'Subtotal (R$)', 'Desconto (R$)', 'Motivo desconto', 'Total (R$)', 'Situação'].join(';')];
   vendas.forEach(v => L.push([q(dataHora(v.ts)), q(v.clienteNome || ''), q(v.itens.map(i => i.qtd + 'x ' + i.nome).join(', ')),
-    PAGS[v.pagamento], num(v.total), v.cancelada ? 'Cancelada' : 'OK'].join(';')));
+    PAGS[v.pagamento], num(subtotalDe(v)), num(v.desconto || 0), q(v.motivoDesconto || ''), num(v.total), v.cancelada ? 'Cancelada' : 'OK'].join(';')));
   L.push('', ['Produto', 'Quantidade', 'Total (R$)'].join(';'));
   a.produtos.forEach(x => L.push([q(x.nome), x.qtd, num(x.total)].join(';')));
   L.push('', ['Resumo', 'Valor (R$)'].join(';'));
-  [['Faturamento', a.total], ...Object.entries(PAGS).map(([k, n]) => [n, a.porPag[k]]), ['Ticket médio', a.ticket]]
+  [['Faturamento', a.total], ...Object.entries(PAGS).map(([k, n]) => [n, a.porPag[k]]), ['Ticket médio', a.ticket], ['Descontos', a.descontos]]
     .forEach(([k, v]) => L.push([q(k), num(v)].join(';')));
   L.push([q('Vendas'), a.qtdVendas].join(';'), [q('Canceladas'), a.qtdCanceladas].join(';'));
   baixar(`relatorio_${rel.modo}_${nomeData(p.ini).slice(0, 10)}.csv`, '﻿' + L.join('\r\n'), 'text/csv;charset=utf-8');
@@ -1850,9 +2384,9 @@ const nomeData = ts => { const d = new Date(ts), p = n => String(n).padStart(2, 
 function exportarCSV(id) {
   const f = S.historico.find(x => x.id === id); if (!f) return;
   const q = s => '"' + String(s).replace(/"/g, '""') + '"';
-  const L = [['Venda', 'Data/hora', 'Cliente', 'Itens', 'Pagamento', 'Total (R$)', 'Situação', 'Motivo cancelamento'].join(';')];
+  const L = [['Venda', 'Data/hora', 'Cliente', 'Itens', 'Pagamento', 'Subtotal (R$)', 'Desconto (R$)', 'Motivo desconto', 'Total (R$)', 'Situação', 'Motivo cancelamento'].join(';')];
   f.vendas.forEach(v => L.push([v.num, q(dataHora(v.ts)), q(v.clienteNome || ''), q(v.itens.map(i => i.qtd + 'x ' + i.nome).join(', ')),
-    PAGS[v.pagamento], num(v.total), v.cancelada ? 'Cancelada' : 'OK', q(v.motivoCancelamento || '')].join(';')));
+    PAGS[v.pagamento], num(subtotalDe(v)), num(v.desconto || 0), q(v.motivoDesconto || ''), num(v.total), v.cancelada ? 'Cancelada' : 'OK', q(v.motivoCancelamento || '')].join(';')));
   L.push('', ['Produto', 'Quantidade', 'Total (R$)'].join(';'));
   f.resumo.produtos.forEach(p => L.push([q(p.nome), p.qtd, num(p.total)].join(';')));
   L.push('', ['Resumo', 'Valor (R$)'].join(';'));
